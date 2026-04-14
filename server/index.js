@@ -39,6 +39,21 @@ app.use('/api/repairs', repairsRouter);
 app.use('/api/transfers', transfersRouter);
 app.use('/api/dashboard', dashboardRouter);
 
+// Welcome Root Route
+app.get('/', (req, res) => {
+  res.send(`
+    <body style="font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; background: #0f172a; color: white;">
+      <div style="text-align: center; border: 1px solid #334155; padding: 2rem; border-radius: 1rem; background: #1e293b;">
+        <h1 style="color: #38bdf8;">🛡️ IDRP Backend is LIVE</h1>
+        <p>India Digital Repair Passport - Production API</p>
+        <div style="margin-top: 1.5rem; color: #94a3b8; font-size: 0.9rem;">
+          Status: 🟢 Connected to Sepolia Testnet
+        </div>
+      </div>
+    </body>
+  `);
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.json({
@@ -46,11 +61,12 @@ app.get('/api/health', (req, res) => {
     service: 'IDRP Backend API',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
-    blockchain: 'Real (Hardhat Localhost)',
-    ipfs: 'Local Simulation',
+    blockchain: 'Ethereum Sepolia',
+    indexer: 'Active',
     database: 'SQLite'
   });
 });
+
 
 // Error handling
 app.use((err, req, res, next) => {

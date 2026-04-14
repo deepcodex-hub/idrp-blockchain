@@ -1,9 +1,10 @@
 import { ethers } from 'ethers';
 import { getDb } from '../db/database.js';
-import RepairPassportArtifact from '../../src/artifacts/contracts/RepairPassport.sol/RepairPassport.json' with { type: 'json' };
+import RepairPassportArtifact from '../contracts/RepairPassport.json' with { type: 'json' };
 
-const RPC_URL = 'http://127.0.0.1:8545';
-const CONTRACT_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+const RPC_URL = process.env.ALCHEMY_RPC_URL || 'http://127.0.0.1:8545';
+const CONTRACT_ADDRESS = process.env.CONTRACT_ADDRESS || '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+
 
 export async function startIndexer() {
   console.log('⛓️  Starting Blockchain Indexer...');

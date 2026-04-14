@@ -2,8 +2,8 @@ import axios from 'axios';
 import { ethers } from 'ethers';
 import RepairPassportArtifact from '../artifacts/contracts/RepairPassport.sol/RepairPassport.json';
 
-const API_BASE = 'http://localhost:3001/api';
-export const CONTRACT_ADDRESS = '0x5FbDB2315678afecb367f032d93F642f64180aa3';
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:3001/api';
+export const CONTRACT_ADDRESS = import.meta.env.VITE_CONTRACT_ADDRESS || '0x5FbDB2315678afecb367f032d93F642f64180aa3';
 export const CONTRACT_ABI = RepairPassportArtifact.abi;
 
 const api = axios.create({
